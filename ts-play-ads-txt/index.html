@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a0528" />
+  <meta name="description" content="TS PLAY — Rádio online. Milhares de estações do mundo todo." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TS PLAY" />
+  
+  <title>TS PLAY — Rádio Online</title>
+  
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icons/favicon.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2864851406855229"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="app">
+    <!-- Header / Dial -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-logo">
+          <img src="icons/logo.png" alt="TS PLAY" width="42" height="42" />
+        </div>
+        <div class="brand-text">
+          <h1>TS PLAY</h1>
+          <span class="tagline">Rádio Online</span>
+        </div>
+      </div>
+      
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="Buscar rádio, cidade, gênero..." autocomplete="off" />
+        <button id="searchBtn" aria-label="Buscar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="category-chips">
+        <button class="chip active" data-filter="all">Todas</button>
+        <button class="chip" data-filter="br">🇧🇷 Brasil</button>
+        <button class="chip" data-filter="news">📰 Notícias</button>
+        <button class="chip" data-filter="music">🎵 Música</button>
+        <button class="chip" data-filter="romantic">💖 Românticas</button>
+        <button class="chip" data-filter="oldies">📻 Recordar</button>
+        <button class="chip" data-filter="pop">Pop</button>
+        <button class="chip" data-filter="rock">Rock</button>
+        <button class="chip" data-filter="gospel">Gospel</button>
+      </div>
+
+      <div class="header-actions">
+        <button id="btnShare" class="btn-action">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/>
+          </svg>
+          Compartilhar
+        </button>
+        <button id="btnUpdate" class="btn-action">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
+          </svg>
+          Atualizar
+        </button>
+        <button id="btnMenu" class="btn-action">⋮</button>
+      </div>
+
+      <div id="sideMenu" class="side-menu hidden">
+        <div class="side-menu-header">
+          <h3>Menu</h3>
+          <button id="btnCloseMenu">✕</button>
+        </div>
+        <button class="menu-item" id="btnThemeToggle">🌙 Modo Noturno</button>
+        <div class="menu-section">Temas de Cores</div>
+        <div id="themePicker" class="theme-picker">
+          <button data-theme="purple" class="theme-dot" style="background:#7c3aed" title="Roxo"></button>
+          <button data-theme="blue" class="theme-dot" style="background:#3b82f6" title="Azul"></button>
+          <button data-theme="green" class="theme-dot" style="background:#10b981" title="Verde"></button>
+          <button data-theme="red" class="theme-dot" style="background:#ef4444" title="Vermelho"></button>
+          <button data-theme="gold" class="theme-dot" style="background:#f59e0b" title="Dourado"></button>
+          <button data-theme="dark" class="theme-dot" style="background:#1f2937" title="Escuro"></button>
+        </div>
+        <div class="menu-section">Equalizador</div>
+        <div id="eqPicker" class="eq-picker">
+          <button data-eq="normal" class="menu-item">Normal</button>
+          <button data-eq="bass" class="menu-item">Bass</button>
+          <button data-eq="voice" class="menu-item">Voz</button>
+          <button data-eq="rock" class="menu-item">Rock</button>
+        </div>
+        <button class="menu-item" id="btnSleep">🌙 Timer</button>
+        <button class="menu-item" id="btnAbout">ℹ️ Sobre</button>
+        <button class="menu-item" id="btnHow">❓ Como funciona</button>
+        <button class="menu-item" id="btnContact">📧 Contato</button>
+        <button class="menu-item" id="btnTerms">📄 Termos</button>
+        <button class="menu-item" id="btnPrivacy">🔒 Privacidade</button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="home">
+        <span class="tab-icon">🏠</span>
+        <span class="tab-label">Início</span>
+      </button>
+      <button class="tab" data-tab="explore">
+        <span class="tab-icon">🌍</span>
+        <span class="tab-label">Explorar</span>
+      </button>
+      <button class="tab" data-tab="favorites">
+        <span class="tab-icon">★</span>
+        <span class="tab-label">Favoritos</span>
+      </button>
+      <button class="tab" data-tab="history">
+        <span class="tab-icon">⏱</span>
+        <span class="tab-label">Histórico</span>
+      </button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="content">
+      <!-- Home Tab -->
+      <section id="tab-home" class="tab-panel active">
+        <div class="section-header">
+          <h2>⭐ Minhas Preferências</h2>
+          <button id="btnEditPrefs" class="btn-text">Editar</button>
+        </div>
+        <div id="prefStations" class="stations-grid">
+          <div class="empty-state">Toque em Editar para montar sua grade</div>
+        </div>
+
+        <div class="section-header" style="margin-top: 20px;">
+          <h2>🇧🇷 Rádios Brasileiras</h2>
+        </div>
+        <div id="brazilStations" class="stations-grid">
+          <div class="loading">Carregando rádios do Brasil...</div>
+        </div>
+
+        <div class="section-header" style="margin-top: 20px;">
+          <h2>📰 Notícias</h2>
+        </div>
+        <div id="newsStations" class="stations-grid">
+          <div class="loading">Carregando notícias...</div>
+        </div>
+
+        <div class="section-header" style="margin-top: 24px;">
+          <h2>Mais Populares</h2>
+          <div class="filter-chips">
+            <button class="chip active" data-order="votes">Mais Votadas</button>
+            <button class="chip" data-order="clickcount">Mais Ouvidas</button>
+          </div>
+        </div>
+        <div id="homeStations" class="stations-grid">
+          <div class="loading">Sintonizando as ondas...</div>
+        </div>
+      </section>
+
+      <!-- Explore Tab -->
+      <section id="tab-explore" class="tab-panel">
+        <div class="explore-filters">
+          <div class="filter-group">
+            <label>País</label>
+            <select id="countrySelect">
+              <option value="">Todos os países</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Gênero / Tag</label>
+            <select id="tagSelect">
+              <option value="">Todos os gêneros</option>
+            </select>
+          </div>
+          <button id="applyFilters" class="btn-primary">Aplicar</button>
+        </div>
+        <div id="exploreStations" class="stations-grid">
+          <div class="empty-state">Escolha um país ou gênero para explorar</div>
+        </div>
+      </section>
+
+      <!-- Favorites Tab -->
+      <section id="tab-favorites" class="tab-panel">
+        <div class="section-header">
+          <h2>Seus Favoritos</h2>
+          <span id="favCount" class="badge">0</span>
+        </div>
+        <div id="favoritesList" class="stations-grid">
+          <div class="empty-state">Nenhuma rádio favorita ainda.<br>Toque na estrela para adicionar.</div>
+        </div>
+      </section>
+
+      <!-- History Tab -->
+      <section id="tab-history" class="tab-panel">
+        <div class="section-header">
+          <h2>Histórico</h2>
+          <button id="clearHistory" class="btn-text">Limpar</button>
+        </div>
+        <div id="historyList" class="stations-grid">
+          <div class="empty-state">Seu histórico de escuta aparecerá aqui.</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- How it works Modal -->
+    <div id="howModal" class="modal hidden">
+      <div class="modal-content">
+        <h2>Como funciona o TS PLAY</h2>
+        <p>O TS PLAY conecta você a milhares de estações de rádio do mundo todo através da Radio Browser API.</p>
+        <p>Você pode buscar por país, gênero, nome da rádio ou usar as categorias rápidas (Brasil, Românticas, Notícias, Recordar os tempos, etc.).</p>
+        <p>Toque em uma estação para ouvir. Use a estrela para favoritar, o timer para desligar sozinho e os temas para mudar as cores.</p>
+        <p>Tudo é gratuito e funciona direto no navegador ou instalado como app.</p>
+        <button class="btn-primary" onclick="document.getElementById('howModal').classList.add('hidden')">Fechar</button>
+      </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="modal hidden">
+      <div class="modal-content">
+        <h2>Contato</h2>
+        <p>Dúvidas, sugestões ou problemas com alguma estação?</p>
+        <p>Envie um e-mail para: <strong>contato@tsplay.app</strong></p>
+        <p>Responderemos o mais rápido possível.</p>
+        <button class="btn-primary" onclick="document.getElementById('contactModal').classList.add('hidden')">Fechar</button>
+      </div>
+    </div>
+
+    <!-- Terms Modal -->
+    <div id="termsModal" class="modal hidden">
+      <div class="modal-content">
+        <h2>Termos de Uso</h2>
+        <p>O TS PLAY é um serviço gratuito de agregação de rádios online.</p>
+        <p>As transmissões pertencem às respectivas emissoras. Não hospedamos o áudio.</p>
+        <p>O uso é por sua conta e risco. Não nos responsabilizamos por conteúdo das estações.</p>
+        <p>Ao usar o app você concorda com estes termos.</p>
+        <button class="btn-primary" onclick="document.getElementById('termsModal').classList.add('hidden')">Fechar</button>
+      </div>
+    </div>
+
+    <!-- About Modal -->
+    <div id="aboutModal" class="modal hidden">
+      <div class="modal-content">
+        <h2>Sobre o TS PLAY</h2>
+        <p>TS PLAY é um aplicativo de rádio online gratuito que permite ouvir milhares de estações do mundo todo.</p>
+        <p>Desenvolvido para oferecer uma experiência simples e bonita de escuta de rádio.</p>
+        <p>Versão 1.2</p>
+        <button class="btn-primary" onclick="document.getElementById('aboutModal').classList.add('hidden')">Fechar</button>
+      </div>
+    </div>
+
+    <!-- Privacy Modal -->
+    <div id="privacyModal" class="modal hidden">
+      <div class="modal-content">
+        <h2>Política de Privacidade</h2>
+        <p>O TS PLAY não coleta dados pessoais dos usuários.</p>
+        <p>Favoritos, histórico e preferências são salvos apenas no seu dispositivo (localStorage).</p>
+        <p>Não compartilhamos informações com terceiros.</p>
+        <p>O app utiliza a Radio Browser API pública para listar estações.</p>
+        <button class="btn-primary" onclick="document.getElementById('privacyModal').classList.add('hidden')">Fechar</button>
+      </div>
+    </div>
+
+    <!-- Update Banner -->
+    <div id="updateBanner" class="update-banner hidden">
+      <span>Nova versão disponível</span>
+      <button id="btnApplyUpdate">Atualizar</button>
+    </div>
+
+    <!-- Player Bar (fixed bottom) -->
+    <div id="player" class="player hidden">
+      <div class="player-visualizer">
+        <canvas id="visualizer" width="120" height="40"></canvas>
+      </div>
+      
+      <div class="player-info">
+        <img id="playerCover" src="" alt="" class="player-cover" />
+        <div class="player-meta">
+          <div id="playerName" class="player-name">—</div>
+          <div id="playerExtra" class="player-extra">—</div>
+        </div>
+      </div>
+
+      <div class="player-controls">
+        <button id="btnFavorite" class="btn-icon" title="Favoritar">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+        </button>
+
+        <button id="btnRecord" class="btn-icon btn-record" title="Gravar / Baixar áudio">
+          <svg class="icon-rec" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="12" r="8"/>
+          </svg>
+          <svg class="icon-stop hidden" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="6" y="6" width="12" height="12" rx="1"/>
+          </svg>
+        </button>
+        
+        <button id="btnPlay" class="btn-play" title="Play/Pause">
+          <svg class="icon-play" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <svg class="icon-pause hidden" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+          </svg>
+        </button>
+        
+        <div class="volume-control">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+          <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.8" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Audio element -->
+    <audio id="audio" preload="none" crossorigin="anonymous"></audio>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
